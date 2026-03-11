@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Inventario Sincronizado{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Inventario Sincronizado</h1>
+    <p class="text-muted">Vista consistente de productos y categorías relacionados desde MongoDB</p>
+</div>
+
+<div class="alert alert-success">
+    <strong>✅ Estado:</strong> Los datos aquí mostrados están sincronizados entre MySQL y MongoDB
+</div>
+
+{% if data2 %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>URL Imagen</th>
+                <th>Descripción</th>
+                <th>Fecha Subida</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in data2 %}
+            <tr>
+                <td>
+                    {% if item.nombre %}
+                        <strong>{{ item.nombre }}</strong>
+                    {% else %}
+                        <em class="text-muted">Sin nombre</em>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.url %}
+                        <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-info">
+                            🔗 Ver Imagen
+                        </a>
+                    {% else %}
+                        <em class="text-muted">Sin URL</em>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.descricion %}
+                        <small>{{ item.descricion[:100] }}{% if item.descricion|length > 100 %}...{% endif %}</small>
+                    {% else %}
+                        <em class="text-muted">Sin descripción</em>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.fecha_subida %}
+                        <small>{{ item.fecha_subida }}</small>
+                    {% else %}
+                        <em class="text-muted">N/A</em>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="alert alert-info mt-3">
+    <strong>Total de registros:</strong> {{ data2|length }}
+</div>
+{% else %}
+<div class="alert alert-warning">
+    No hay datos sincronizados disponibles. <a href="/productos-mongo/crear">Crea un producto en MongoDB primero</a>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Productos (MongoDB){% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Productos (MongoDB)</h1>
+    <p class="text-muted">Gestión de productos almacenados en MongoDB - Sincronizados con MySQL</p>
+</div>
+
+<div class="mb-3">
+    <a href="/productos-mongo/crear" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nuevo Producto
+    </a>
+</div>
+
+<div class="alert alert-warning" role="alert">
+    <strong>⚠️ Nota importante:</strong> Los productos aquí están vinculados con productos de MySQL. 
+    Los cambios se sincronizarán automáticamente.
+</div>
+
+{% if productos %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID MongoDB</th>
+                <th>ID MySQL</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th class="table-actions">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td><small><code>{{ producto._id[:8] }}...</code></small></td>
+                <td><strong>{{ producto.id_mysql }}</strong></td>
+                <td>{{ producto.nombre }}</td>
+                <td>
+                    {% if producto.descripcion %}
+                        <small>{{ producto.descripcion[:50] }}{% if producto.descripcion|length > 50 %}...{% endif %}</small>
+                    {% else %}
+                        <em class="text-muted">Sin descripción</em>
+                    {% endif %}
+                </td>
+                <td class="table-actions">
+                    <a href="/productos-mongo/editar/{{ producto._id }}" class="btn btn-sm btn-warning btn-custom">
+                        ✏️ Editar
+                    </a>
+                    <a href="/productos-mongo/eliminar/{{ producto._id }}" class="btn btn-sm btn-danger btn-custom" 
+                       onclick="return confirm('¿Estás seguro de eliminar este producto?');">
+                        🗑️ Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="alert alert-info mt-3">
+    <strong>Total de productos:</strong> {{ productos|length }}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No hay productos en MongoDB. <a href="/productos-mongo/crear">Crea uno nuevo</a>
+</div>
+{% endif %}
+
+{% endblock %}
